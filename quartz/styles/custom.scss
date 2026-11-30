@@ -1,0 +1,11 @@
+// Replaces Quartz's quartz/styles/custom.scss when quartz-community/action builds the docs.
+@use './variables.scss' as *;
+
+div.center table {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+body .search > .search-container > .search-space > .search-layout {
+    background-color: var(--background-secondary);
+}
