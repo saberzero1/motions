@@ -6,6 +6,7 @@ on:
         paths:
             - 'docs/**'
             - 'quartz.config.yaml'
+            - 'quartz/**'
             - 'CHANGELOG.md'
             - 'KNOWN_LIMITATIONS.md'
             - '.github/workflows/docs.yml'
@@ -22,19 +23,12 @@ concurrency:
 
 jobs:
     build:
-        runs-on: ubuntu-22.04
+        runs-on: ubuntu-latest
         steps:
             - name: Checkout this repo
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
               with:
                   fetch-depth: 0
-
-            - name: Checkout Quartz v5
-              uses: actions/checkout@v4
-              with:
-                  repository: jackyzha0/quartz
-                  ref: v5
-                  path: quartz
 
             - name: Generate changelog docs page
               run: |
@@ -67,57 +61,8 @@ jobs:
                       cat KNOWN_LIMITATIONS.md
                   } > docs/reference/known-limitations.md
 
-            - name: Inject content and config
-              run: |
-                  rm -rf quartz/content
-                  cp -r docs quartz/content
-                  cp quartz.config.yaml quartz/quartz.config.yaml
-
-            - name: Inject style overrides
-              run: |
-                  echo 'div.center table { margin-left: 0; margin-right: 0; }' >> quartz/quartz/styles/custom.scss
-                  echo 'body .search > .search-container > .search-space > .search-layout { background-color: var(--background-secondary); }' >> quartz/quartz/styles/custom.scss
-
-            - uses: actions/setup-node@v4
-              with:
-                  node-version: 24
-
-            - name: Cache dependencies
-              uses: actions/cache@v4
-              with:
-                  path: ~/.npm
-                  key: ${{ runner.os }}-node-${{ hashFiles('quartz/package-lock.json') }}
-                  restore-keys: |
-                      ${{ runner.os }}-node-
-
-            - name: Cache Quartz plugins
-              uses: actions/cache@v4
-              with:
-                  path: quartz/.quartz/plugins
-                  key: ${{ runner.os }}-plugins-${{ hashFiles('quartz/quartz.lock.json') }}
-                  restore-keys: |
-                      ${{ runner.os }}-plugins-
-
-            - name: Install dependencies
-              run: npm ci
-              working-directory: quartz
-
-            - name: Install Quartz theme
-              run: npm install @quartz-themes/terminal2k
-              working-directory: quartz
-
-            - name: Install Quartz plugins
-              run: npx quartz plugin install
-              working-directory: quartz
-
             - name: Build site
-              run: npx quartz build
-              working-directory: quartz
-
-            - name: Upload artifact
-              uses: actions/upload-pages-artifact@v3
-              with:
-                  path: quartz/public
+              uses: quartz-community/action@v1
 
     deploy:
         needs: build
@@ -128,4 +73,4 @@ jobs:
         steps:
             - name: Deploy to GitHub Pages
               id: deployment
-              uses: actions/deploy-pages@v4
+              uses: actions/deploy-pages@v5

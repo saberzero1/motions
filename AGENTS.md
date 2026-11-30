@@ -402,7 +402,7 @@ Follow Obsidian's **Developer Policies** and **Plugin Guidelines**. In particula
 
 ## Documentation maintenance
 
-The documentation site at `saberzero1.github.io/motions` is built from `docs/` using Quartz v5. Documentation updates are part of the implementation — a feature or fix is not complete until its docs are updated.
+The documentation site at `saberzero1.github.io/motions` is built from `docs/` using Quartz v5, by [quartz-community/action](https://github.com/quartz-community/action) in `.github/workflows/docs.yml`. `quartz.config.yaml` holds only the changes to Quartz's default config (`extends: default`), and `quartz/styles/custom.scss` replaces Quartz's custom stylesheet. Documentation updates are part of the implementation — a feature or fix is not complete until its docs are updated.
 
 ### Change-to-page routing
 
